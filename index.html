@@ -430,7 +430,13 @@ G=newGame();G.running=false;draw();
 if(new URLSearchParams(location.search).has("demo")){
   start();
   G.player.blades=3;G.player.chain=2;G.player.nova=1;G.player.bullets=3;G.player.hp=99999;G.player.maxHp=99999;
-  setInterval(()=>{if(G&&G.running){G.time+=2;for(let i=0;i<6;i++)spawnEnemy();}},700);
+  G.level=8;G.kills=186;G.time=95;G.xp=14;G.xpNeed=30;
+  for(let i=0;i<46;i++){spawnEnemy();const e=G.enemies[G.enemies.length-1];
+    const a=Math.random()*Math.PI*2,d=110+Math.random()*330;
+    e.x=G.player.x+Math.cos(a)*d;e.y=G.player.y+Math.sin(a)*d;e.hp*=3;}
+  setInterval(()=>{if(G&&G.running){G.time+=1;for(let i=0;i<8;i++){spawnEnemy();
+    const e=G.enemies[G.enemies.length-1];const a=Math.random()*Math.PI*2,d=260+Math.random()*220;
+    e.x=G.player.x+Math.cos(a)*d;e.y=G.player.y+Math.sin(a)*d;e.hp*=3;}}},650);
   setInterval(()=>{joy.active=true;const a=Date.now()/900;joy.sx=W/2;joy.sy=H*0.72;joy.dx=Math.cos(a)*60;joy.dy=Math.sin(a)*60;},120);
 }
 </script>
